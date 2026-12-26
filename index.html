@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>차차차</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="차차차">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#10203a">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#10203a;color:#fff;font:700 20px/1.45 "Apple SD Gothic Neo",system-ui,sans-serif;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));-webkit-text-size-adjust:100%}
+main{width:min(420px,100%);text-align:center}
+img{width:148px;height:148px;border-radius:32px;display:block;margin:0 auto 18px}
+p{margin:0 0 18px;min-height:29px}
+[hidden]{display:none!important}
+form{display:grid;gap:12px}
+.entry{display:flex;background:#fff;border-radius:14px;overflow:hidden}
+.entry:focus-within{outline:4px solid #ffd21f}
+input{flex:1;min-width:0;border:0;outline:0;padding:16px;font:inherit;color:#10203a;background:none}
+button{border:0;font:inherit;cursor:pointer}
+#peek{background:#dbe6f8;color:#10203a;padding:0 18px}
+#open,#retry{padding:16px;border-radius:14px;background:#ffd21f;color:#10203a;box-shadow:0 6px 0 #b98f00}
+#open:active,#retry:active{transform:translateY(4px);box-shadow:0 2px 0 #b98f00}
+button:focus-visible{outline:4px solid #fff}
+button:disabled{opacity:.6}
+#retry{width:100%}
+#home{margin:26px 0 0;font-size:16px;font-weight:500;color:#c5d5ee}
+progress{width:100%;height:14px;accent-color:#ffd21f}
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-192.png" alt="">
+  <p id="text" role="status">차차차를 준비하고 있어요</p>
+  <progress id="bar" max="1" value="0" aria-label="받은 양" hidden></progress>
+  <form id="form" hidden>
+    <div class="entry">
+      <input id="password" type="text" aria-label="비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <button type="button" id="peek">가리기</button>
+    </div>
+    <button id="open">열기</button>
+  </form>
+  <button id="retry" hidden>다시 해 보기</button>
+  <p id="home" hidden>공유 버튼에서 "홈 화면에 추가"를 먼저 하고, 새로 생긴 아이콘으로 열어 비밀번호를 넣어 주세요. 사파리와 홈 화면 앱은 만든 차를 따로 저장해요.</p>
+</main>
+<script src="shell.js"></script>
+</body>
+</html>
